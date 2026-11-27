@@ -63,13 +63,24 @@ $$
 The paired terms are $O((1+k)^{-2})$, and any unfinished block tends to zero. The
 observable's zero is not a zero of this conditional kernel transform.
 
-**Source and next formal target.** The bridge above is a paper derivation.
-[`Chi8Origin.lean`](../../Proofs/Examples/Chi8Origin.lean) checks `Chi8Origin.χ_even`,
-`Chi8Origin.conductor_eq`, `Chi8Origin.LFunction_zero`, and
+**Verified Lean scope.** [`Chi8Bridge.lean`](../../Proofs/Examples/Chi8Bridge.lean)
+proves `Chi8Bridge.H_eq_convolution` for even, compactly supported smooth tests
+$f:\mathbb R\to\mathbb C$ with $0\notin\operatorname{supp}f$ (closed support).
+Here $\chi$ is `Chi8Origin.χ`, and `Chi8Bridge.A_eq_tails` identifies its real-cutoff
+prefix with the inclusive floor sum of `Chi8Tails.w`. `Chi8Bridge.abel_real` uses
+Mathlib's `sum_mul_eq_sub_integral_mul₀`; `Chi8Bridge.abel_nat` and
+`Chi8Bridge.abel_one` check the full integer cutoff and the first term. In particular,
+`Chi8Bridge.A_one` and `Chi8Bridge.K_zero` give $A(1)=1$ and $K_\chi(0)=-1$.
+`Chi8Bridge.H_eq_sum_of_cutoff` identifies the actual observable sum with its finite
+support cutoff. `Chi8Bridge.integrable_and_H_eq_integral` then checks the exponential
+substitution and extension to the absolutely integrable convolution
+$\int_{\mathbb R}K_\chi(u)h_f(v-u)\,du$ at each $v$, with no separate $n=1$ term
+or mean-zero hypothesis. Neither evenness nor vanishing near zero is needed for this
+last identity itself.
+
+Owning verification session: `01a21e59-37ac-7a15-aad9-d50176d9464d`.
+The transform domains, Poisson reflection and zero-order discussion above are paper
+arguments here, not conclusions of `Chi8Bridge`.
+[`Chi8Origin.lean`](../../Proofs/Examples/Chi8Origin.lean) separately checks
+`Chi8Origin.χ_even`, `Chi8Origin.conductor_eq`, `Chi8Origin.LFunction_zero`, and
 `Chi8Origin.deriv_LFunction_zero_ne_zero`.
-[`DirichletPeriodicPrimitives.lean`](../../Proofs/Lemmas/DirichletPeriodicPrimitives.lean)
-provides `Masullo.dirichletPartialSum_data` for nonprincipal characters. Specialize the
-finite Abel identity to the literal $\chi_8$ prefix first, using
-`Finset.sum_range_by_parts'` for the discrete endpoint bookkeeping and then the
-real-cutoff integral identity. Check $X=1$ and the full integer endpoint before changing
-variables to the half-line convolution.
